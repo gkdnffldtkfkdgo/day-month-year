@@ -1,20 +1,15 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day month year</title>
 <script>
-(function () {
-  var narrow = Math.min(window.innerWidth || 9999, screen.width || 9999) < 768;
-  var mobileUA = /Android|iPhone|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent);
-  var target = (narrow || mobileUA) ? "mobile-web.html" : "desktop.html";
-  location.replace(target + location.search + location.hash);
-})();
+  location.replace(window.matchMedia('(max-width: 900px)').matches ? 'mobile.html' : 'desktop.html');
 </script>
-<style>html,body{margin:0;background:#fff;font:14px system-ui,sans-serif;color:#1f1e1d}p{padding:24px}</style>
+<style>body{margin:0;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;background:#F7F7F5;color:#111}a{color:#111;margin:0 10px}</style>
 </head>
 <body>
-<noscript><p><a href="mobile-web.html">모바일</a> · <a href="desktop.html">데스크톱</a></p></noscript>
+<p><a href="mobile.html">모바일 웹</a><a href="desktop.html">데스크톱 웹</a><a href="app.html">모바일 앱</a></p>
 </body>
 </html>
